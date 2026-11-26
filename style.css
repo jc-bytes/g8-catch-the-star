@@ -156,3 +156,8 @@ dialog{max-width:min(520px,calc(100vw - 24px));max-height:94dvh;border:2px solid
 #details-title {margin: 0}
 #details-hint {margin-bottom: 18px}
 #step-save-status {color: var(--muted); font-size: 14px}
+
+.preview-basic {background: none; border: 0; padding: 8px; cursor: pointer}
+.demo-controls {flex-wrap: wrap}
+#demo {width: min(520px, calc(100vw - 24px))}
+#speech {bottom: auto; transform: translate(-50%, -100%)}

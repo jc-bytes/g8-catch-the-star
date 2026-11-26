@@ -11,6 +11,7 @@
 <script src="vendor/jszip.min.js" defer></script>
 <script src="game-log.js" defer></script>
 <script src="app.js" defer></script>
+<script src="demo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,9 +31,9 @@
 </dialog>
 <dialog id="demo" aria-labelledby="demo-title">
 <div class="dialog-head"><h2 id="demo-title">Try Catch the Star</h2><button id="close-demo" aria-label="Close game preview">×</button></div>
-<p>Use the arrow keys or the buttons to move Player. Touch Star to score. The green flag starts a new round.</p>
-<div class="stage" aria-label="Game stage"><span class="score">score <b id="score">0</b></span><img class="piece" id="piece-obstacle" alt="Obstacle" src="assets/obstacle.png"><img class="piece" id="piece-star" alt="Star" src="assets/star.png"><img class="piece" id="piece-player" alt="Player" src="assets/player.png"><span id="speech" hidden></span></div>
-<div class="demo-controls"><button id="reset-demo">⚑ Green flag</button><button id="move-left" aria-label="Move left">←</button><button id="move-right" aria-label="Move right">→</button><span id="position">x = 0</span></div>
+<p id="demo-help"></p>
+<div class="stage" role="group" tabindex="0" aria-label="Game stage" aria-describedby="demo-help"><span class="score">score <b id="score">0</b></span><img class="piece" id="piece-obstacle" alt="Obstacle" src="assets/obstacle.png"><img class="piece" id="piece-star" alt="Star" src="assets/star.png"><img class="piece" id="piece-player" alt="Player" src="assets/player.png"><span id="speech" hidden></span></div>
+<div class="demo-controls"><button id="reset-demo">⚑ Green flag</button><button id="move-left" aria-label="Move left">←</button><button id="move-right" aria-label="Move right">→</button><button id="jump-demo" hidden>Jump</button><span id="position">x = 0</span></div>
 <p id="game-status" role="status" aria-live="polite"></p>
 </dialog>
 <button id="log-launcher" type="button" aria-haspopup="dialog" aria-controls="game-log">
