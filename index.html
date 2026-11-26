@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfaf6">
+<title>Catch the Star · Grade 8 Scratch workshop</title>
+<link rel="icon" href="assets/pixel-star.png">
+<link rel="stylesheet" href="style.css">
+<script src="guide.js" defer></script>
+<script src="vendor/jszip.min.js" defer></script>
+<script src="game-log.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-inner">
+<a href="#home" class="brand"><span class="brand-icon" aria-hidden="true">▸</span>Scratch Workshop</a>
+<nav aria-label="Main navigation"><a href="#home" id="nav-guide">Game guide</a><a href="#present" id="nav-exam">Exam day</a><a class="scratch" href="https://scratch.mit.edu/projects/editor/" rel="noopener" target="_blank">Open Scratch <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="wrap footer-inner"><a href="#home">Scratch Workshop</a><span>Grade 8 Technology</span></div></footer>
+<dialog id="student-details" aria-labelledby="details-title" aria-describedby="details-hint">
+  <h2 id="details-title">Whose game log is this?</h2>
+  <p id="details-hint">You can edit these details later in <b>Game log → My details</b>.</p>
+  <form method="dialog" autocomplete="off">
+    <div id="details-fields"></div>
+    <button type="submit" class="primary">Continue</button>
+  </form>
+</dialog>
+<dialog id="demo" aria-labelledby="demo-title">
+<div class="dialog-head"><h2 id="demo-title">Try Catch the Star</h2><button id="close-demo" aria-label="Close game preview">×</button></div>
+<p>Use the arrow keys or the buttons to move Player. Touch Star to score. The green flag starts a new round.</p>
+<div class="stage" aria-label="Game stage"><span class="score">score <b id="score">0</b></span><img class="piece" id="piece-obstacle" alt="Obstacle" src="assets/obstacle.png"><img class="piece" id="piece-star" alt="Star" src="assets/star.png"><img class="piece" id="piece-player" alt="Player" src="assets/player.png"><span id="speech" hidden></span></div>
+<div class="demo-controls"><button id="reset-demo">⚑ Green flag</button><button id="move-left" aria-label="Move left">←</button><button id="move-right" aria-label="Move right">→</button><span id="position">x = 0</span></div>
+<p id="game-status" role="status" aria-live="polite"></p>
+</dialog>
+<button id="log-launcher" type="button" aria-haspopup="dialog" aria-controls="game-log">
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="16" height="20" rx="2.5" fill="#ffdc83" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v18M12 8h6m-6 4h5M3 7h4m-4 5h4m-4 5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  <span>Game log</span>
+</button>
+<dialog id="game-log" aria-labelledby="log-title">
+  <header class="log-header"><h2 id="log-title">My game log</h2><button type="button" id="log-close" aria-label="Close game log" autofocus>×</button></header>
+  <div class="log-picker"><label for="log-section">Log section</label><select id="log-section"></select></div>
+  <div class="log-scroll"><p id="log-prompt"></p><form id="log-fields" autocomplete="off"></form></div>
+  <footer class="log-footer">
+    <p id="log-status" role="status">Your answers save in this browser.</p>
+    <button type="button" class="primary" id="log-continue">Continue <span aria-hidden="true">→</span></button>
+    <button type="button" class="primary" id="log-export">↓ Download Word log</button>
+    <details id="log-clear-menu"><summary>Clear this device’s log</summary><p>Download any work you want to keep first. Clearing removes all entries from this browser.</p><button type="button" id="log-clear">Clear all entries</button></details>
+  </footer>
+</dialog>
+<noscript>Enable JavaScript to use the guide and game log. <a href="files/catch_the_star_starter.sb3" download>Download the Scratch starter</a>.</noscript>
+</body>
+</html>
