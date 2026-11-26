@@ -4,7 +4,7 @@ const chapters = [
   {name:'Set up your project', icon:'folder', tint:'peach', summary:'Open the starter and meet the three sprites.'},
   {name:'Build the game', icon:'blocks', tint:'lavender', summary:'Connect the blocks for movement, scoring and collisions.'},
   {name:'Test and present', icon:'flag', tint:'mint', summary:'Test your own game, finish your log and practise your demo.'},
-  {name:'Part 2 · Make it scroll', icon:'blocks', tint:'lavender', summary:'Open your saved game. Make Star and Obstacle move left, then jump to dodge.'}
+  {name:'Part 2 · Make it scroll', icon:'blocks', tint:'lavender', summary:'Open your saved game. Catch the gold star, jump over the crystals and catch the next star.'}
 ];
 function stack(file, label, description) {
   return '<figure class="stack"><figcaption>'+label+'</figcaption><img src="blocks/'+file+'.svg" alt="'+description+'"></figure>';
@@ -125,35 +125,47 @@ const steps = [
     lead:'Open the Catch the Star game you already built. You will turn it into a side-scroller, starting with Star.',
     instructions:[
       'Keep your original SB3. Save a second copy of your game as <b>G8_CatchTheStar_Part2_Firstname_Lastname.sb3</b>. Use your own name.',
-      'Select <b>Star</b>. Find its green-flag stack. Keep its starting position at <b>(120, -100)</b>.',
-      'Add <b>forever</b> below the starting position. Inside it, change x by <b>-4</b>. Add the if block shown below so Star returns to the right when it reaches the left edge.'
+      'Select <b>Star</b>. In its green-flag stack, keep <b>go to x: 120 y: -100</b>. Under it, add <b>switch costume to Golden star</b> from Looks.',
+      'Add <b>forever</b>. Inside it, <b>change x by -4</b>. Below that, add <b>if x position &lt; -220 then</b>. Inside the if, <b>set x to 220</b> and <b>switch costume to Golden star</b>. This brings the gold star back on the right for each lap.'
     ],
-    visual:stack('scroll-star','Star','Green flag: go to (120, -100). Forever change x by -4. If x position is less than -220, set x to 220.'),
-    check:'Click the flag. Watch Star move toward Player. Your old catch rule can still stop the game. You will change it in the next step.',
-    fix:'If Star moves right, check the minus sign in change x by -4. Find x position in Motion and the less-than block in Operators.'
+    visual:stack('scroll-star','Star · green flag','Go to (120, -100) and switch to Golden star. Forever move left by 4. When x is below -220, set x to 220 and switch to Golden star.'),
+    check:'Click the flag. Star moves left toward Player. Your Part 1 catch rule still stops the game at the first catch.',
+    fix:'Find x position in Motion and the less-than block in Operators. Put both the set x and switch costume blocks inside the if.'
   },
   {
-    id:'keep-scoring', chapter:3, title:'Catch more than one star',
-    lead:'Your old catch rule ends the round when Player scores. Change that rule so the same Star can come around again.',
+    id:'collected-costume', chapter:3, title:'Give Star a blank costume',
+    lead:'A sprite can change how it looks while its code keeps running. Give Star a blank costume to wear after a catch.',
     instructions:[
-      'Select <b>Player</b>. Inside <b>if touching Star</b>, keep <b>change score by 1</b>. Remove the Caught! message and its stop all block.',
-      'Below the score block, snap in <b>wait until</b> from Control. Put <b>not</b> from Operators inside it, then put <b>touching Star?</b> inside not.'
+      'Select <b>Star</b> and open <b>Costumes</b>. Keep the costume named <b>Golden star</b>.',
+      'At the bottom left, move over <b>Choose a Costume</b> and select <b>Paint</b>. Name the new costume <b>Collected</b>. Leave the canvas empty.',
+      'Click <b>Golden star</b>, then <b>Collected</b> in the costume list. Watch Star on the stage.'
     ],
-    visual:stack('scroll-catch','Player · inside your existing forever','If touching Star, change score by 1, then wait until not touching Star.'),
-    check:'Click the flag and leave Player still. The first Star should give one point. Watch it wrap to the right. When it reaches Player again, the score should become 2.',
-    fix:'If one pass gives several points, check that wait until is inside the Star if, directly below change score by 1.'
+    check:'Star appears in Golden star and disappears in Collected. Select Golden star again, then go back to Code.',
+    fix:'If Collected still shows a drawing, select that costume and remove the drawing. Keep both costumes in the list.'
+  },
+  {
+    id:'keep-scoring', chapter:3, title:'Make a catch disappear',
+    lead:'Player counts the point and sends a message. Star listens for that message and changes into its blank costume.',
+    instructions:[
+      'Select <b>Player</b>. Inside <b>if touching Star</b>, keep <b>change score by 1</b>. Remove the <b>Caught!</b> message and its <b>stop all</b> block.',
+      'Under the score block, add <b>broadcast</b> from Events. In its menu choose <b>New message</b> and type <b>Star collected</b>. Under broadcast, add <b>wait until</b> with <b>not</b> around <b>touching Star?</b>.',
+      'Select <b>Star</b>. Start a separate stack with <b>when I receive Star collected</b> from Events. Under it, add <b>switch costume to Collected</b> from Looks.'
+    ],
+    visual:'<div class="stacks">'+stack('scroll-catch','Player · inside forever','If touching Star, change score by 1, broadcast Star collected, then wait until not touching Star.')+stack('scroll-collected','Star · new message stack','When I receive Star collected, switch costume to Collected.')+'</div>',
+    check:'Click the flag and stand still. Star disappears when the score reaches 1. Watch the right edge. Star comes back gold and you can catch it again for 2.',
+    fix:'If the score changes but Star stays gold, check that both yellow blocks use the same message and that Collected is blank. If Star never comes back, check the costume switch under set x to 220.'
   },
   {
     id:'scroll-obstacle', chapter:3, title:'Send Obstacle across the path',
-    lead:'Give Obstacle a later start on the same path. Star should reach Player first.',
+    lead:'The crystals wait while Star starts moving. This gives Player time to catch Star before jumping.',
     instructions:[
-      'Select <b>Obstacle</b>. In its existing green-flag stack, change its starting x from <b>-120</b> to <b>220</b>. Keep y at <b>-100</b>.',
-      'Add the same scrolling blocks you used on Star. Both sprites move left by 4 each time. Both return to x = 220 at the left edge.',
-      'On <b>Player</b>, find <b>if touching Obstacle</b>. Keep the Try again message. Replace the go to block under that message with <b>stop all</b>.'
+      'Select <b>Obstacle</b>. In its green-flag stack, set the starting position to <b>x: 220 y: -100</b>. Under it, add <b>wait 0.65 seconds</b> from Control.',
+      'Below the wait, add <b>forever</b>. Inside it, <b>change x by -4</b>. If <b>x position &lt; -220</b>, <b>set x to 220</b>.',
+      'Select <b>Player</b>. In <b>if touching Obstacle</b>, keep <b>say Try again for 1 seconds</b>. Replace the go to block below it with <b>stop all</b>.'
     ],
-    visual:'<div class="stacks">'+stack('scroll-hazard','Obstacle','Green flag: go to (220, -100). Forever change x by -4. If x position is less than -220, set x to 220.')+stack('scroll-hit','Player · inside your existing forever','If touching Obstacle, say Try again for 1 second, then stop all.')+'</div>',
-    check:'Click the flag and stay still. Star gives you one point. Then Obstacle reaches you, Player says “Try again,” and the round stops.',
-    fix:'If both arrive together, check the first go to block on each sprite. Star starts at x = 120 and Obstacle at x = 220.'
+    visual:'<div class="stacks">'+stack('scroll-hazard','Obstacle · green flag','Go to (220, -100), wait 0.65 seconds, then forever move left by 4. When x is below -220, set x to 220.')+stack('scroll-hit','Player · inside forever','If touching Obstacle, say Try again for 1 second, then stop all.')+'</div>',
+    check:'Click the flag and stand still. Star moves first and disappears when you score. When the crystals reach Player, you see “Try again” for one second and the round ends.',
+    fix:'If the crystals creep left in tiny steps, move the wait above forever. Obstacle waits once at the start of each round.'
   },
   {
     id:'jump', chapter:3, title:'Jump over Obstacle',
@@ -161,7 +173,7 @@ const steps = [
     instructions:[
       'Select <b>Player</b>. Start a separate <b>when space key pressed</b> stack. Add <b>if y position = -100</b> so a jump starts on the ground.',
       'Inside the if, repeat <b>change y by 12</b> ten times to rise. Wait <b>0.25 seconds</b> at the top. Then repeat <b>change y by -12</b> ten times to land.',
-      'Click the flag. Let Star reach you. When the crystals are about one sprite-width away, tap space. Stay on the ground for the next Star.'
+      'Click the flag and stand still. When Star disappears, check that the score is 1. Wait until the crystals are about one player-width away, then tap <b>Space</b>. After you land, stay on the ground for the next star.'
     ],
     visual:stack('scroll-jump','Player · new space-bar stack','When space is pressed, if y position equals -100, repeat 10 times: change y by 12. Wait 0.25 seconds. Repeat 10 times: change y by -12.'),
     check:'Can you catch Star, jump over Obstacle and catch Star again in one round? Look for score 2. Save your Part 2 game in Scratch when it works.',

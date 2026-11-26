@@ -13,7 +13,7 @@
   const log = document.querySelector('#game-log');
   const ground = -100;
   let scrolling, state, playerX, playerY, starX, obstacleX, points;
-  let jumpFrame, touchingStar, messageFrames, clock;
+  let jumpFrame, obstacleWaitMs, messageFrames, clock;
 
   function draw() {
     const left = x => (x + 240) / 480 * 100 + '%';
@@ -32,7 +32,8 @@
     playerY = ground;
     starX = 120;
     obstacleX = scrolling ? 220 : -120;
-    touchingStar = false;
+    star.hidden = false;
+    obstacleWaitMs = 650;
     speech.hidden = true;
     state = start ? 'playing' : 'waiting';
     status.textContent = start ? 'New round. Player is in the middle.' : 'Press the green flag to start.';
@@ -53,13 +54,13 @@
   }
 
   function checkTouches() {
-    const onStar = touches(starX);
-    if (onStar && !touchingStar) {
+    if (!star.hidden && touches(starX)) {
       points++;
-      if (scrolling) status.textContent = 'Caught Star! Score ' + points + '.';
-      else showMessage(true);
+      if (scrolling) {
+        star.hidden = true;
+        status.textContent = 'Caught Star! Score ' + points + '.';
+      } else showMessage(true);
     }
-    touchingStar = onStar;
     if (state === 'playing' && touches(obstacleX)) showMessage(false);
   }
 
@@ -72,7 +73,9 @@
     if (log.open || document.hidden) return;
     if (scrolling) {
       starX = scrollLeft(starX);
-      obstacleX = scrollLeft(obstacleX);
+      if (starX === 220) star.hidden = false;
+      obstacleWaitMs -= 1000 / 30;
+      if (obstacleWaitMs <= 0) obstacleX = scrollLeft(obstacleX);
       if (jumpFrame > 0) {
         if (jumpFrame <= 10) playerY += 12;
         else if (jumpFrame > 18) playerY -= 12;
@@ -112,7 +115,7 @@
     scrolling = button.dataset.play === 'scroll';
     demo.querySelector('#demo-title').textContent = scrolling ? 'Part 2 · Catch and jump' : 'Part 1 · Catch the Star';
     demo.querySelector('#demo-help').textContent = scrolling
-      ? 'Stay on the ground to catch Star. When the crystals get close, press Space or tap Jump. Use the arrows to move.'
+      ? 'Stand still for the first gold star. It disappears when you score. When the crystals are about one player-width away, press Space or tap Jump. The arrows move Player left or right.'
       : 'Use the arrows to move. Touch Star to score a point. Touch the crystals and Player goes back to the middle.';
     jumpButton.hidden = !scrolling;
     reset(!scrolling);
