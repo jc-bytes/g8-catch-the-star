@@ -3,7 +3,8 @@ const scratchURL = 'https://scratch.mit.edu/projects/editor/';
 const chapters = [
   {name:'Set up your project', icon:'folder', tint:'peach', summary:'Open the starter and meet the three sprites.'},
   {name:'Build the game', icon:'blocks', tint:'lavender', summary:'Connect the blocks for movement, scoring and collisions.'},
-  {name:'Test and present', icon:'flag', tint:'mint', summary:'Test your own game, finish your log and practise your demo.'}
+  {name:'Test and present', icon:'flag', tint:'mint', summary:'Test your own game, finish your log and practise your demo.'},
+  {name:'Part 2 · Make it scroll', icon:'blocks', tint:'lavender', summary:'Open your saved game. Make Star and Obstacle move left, then jump to dodge.'}
 ];
 function stack(file, label, description) {
   return '<figure class="stack"><figcaption>'+label+'</figcaption><img src="blocks/'+file+'.svg" alt="'+description+'"></figure>';
@@ -118,5 +119,52 @@ const steps = [
     ],
     check:'Show all five actions and explain one condition within a minute. Check that both named files appear on your Classroom submission.',
     fix:'If you miss class, arrange a time with your teacher to finish and practise before presenting. Use the same saved game and log for your make-up.'
+  },
+  {
+    id:'part-2', chapter:3, title:'Make Star move left',
+    lead:'Open the Catch the Star game you already built. You will turn it into a side-scroller, starting with Star.',
+    instructions:[
+      'Keep your original SB3. Save a second copy of your game as <b>G8_CatchTheStar_Part2_Firstname_Lastname.sb3</b>. Use your own name.',
+      'Select <b>Star</b>. Find its green-flag stack. Keep its starting position at <b>(120, -100)</b>.',
+      'Add <b>forever</b> below the starting position. Inside it, change x by <b>-4</b>. Add the if block shown below so Star returns to the right when it reaches the left edge.'
+    ],
+    visual:stack('scroll-star','Star','Green flag: go to (120, -100). Forever change x by -4. If x position is less than -220, set x to 220.'),
+    check:'Click the flag. Watch Star move toward Player. Your old catch rule can still stop the game. You will change it in the next step.',
+    fix:'If Star moves right, check the minus sign in change x by -4. Find x position in Motion and the less-than block in Operators.'
+  },
+  {
+    id:'keep-scoring', chapter:3, title:'Catch more than one star',
+    lead:'Your old catch rule ends the round when Player scores. Change that rule so the same Star can come around again.',
+    instructions:[
+      'Select <b>Player</b>. Inside <b>if touching Star</b>, keep <b>change score by 1</b>. Remove the Caught! message and its stop all block.',
+      'Below the score block, snap in <b>wait until</b> from Control. Put <b>not</b> from Operators inside it, then put <b>touching Star?</b> inside not.'
+    ],
+    visual:stack('scroll-catch','Player · inside your existing forever','If touching Star, change score by 1, then wait until not touching Star.'),
+    check:'Click the flag and leave Player still. The first Star should give one point. Watch it wrap to the right. When it reaches Player again, the score should become 2.',
+    fix:'If one pass gives several points, check that wait until is inside the Star if, directly below change score by 1.'
+  },
+  {
+    id:'scroll-obstacle', chapter:3, title:'Send Obstacle across the path',
+    lead:'Give Obstacle a later start on the same path. Star should reach Player first.',
+    instructions:[
+      'Select <b>Obstacle</b>. In its existing green-flag stack, change its starting x from <b>-120</b> to <b>220</b>. Keep y at <b>-100</b>.',
+      'Add the same scrolling blocks you used on Star. Both sprites move left by 4 each time. Both return to x = 220 at the left edge.',
+      'On <b>Player</b>, find <b>if touching Obstacle</b>. Keep the Try again message. Replace the go to block under that message with <b>stop all</b>.'
+    ],
+    visual:'<div class="stacks">'+stack('scroll-hazard','Obstacle','Green flag: go to (220, -100). Forever change x by -4. If x position is less than -220, set x to 220.')+stack('scroll-hit','Player · inside your existing forever','If touching Obstacle, say Try again for 1 second, then stop all.')+'</div>',
+    check:'Click the flag and stay still. Star gives you one point. Then Obstacle reaches you, Player says “Try again,” and the round stops.',
+    fix:'If both arrive together, check the first go to block on each sprite. Star starts at x = 120 and Obstacle at x = 220.'
+  },
+  {
+    id:'jump', chapter:3, title:'Jump over Obstacle',
+    lead:'Stay on the ground to collect Star. Tap the space bar to jump over Obstacle.',
+    instructions:[
+      'Select <b>Player</b>. Start a separate <b>when space key pressed</b> stack. Add <b>if y position = -100</b> so a jump starts on the ground.',
+      'Inside the if, repeat <b>change y by 12</b> ten times to rise. Wait <b>0.25 seconds</b> at the top. Then repeat <b>change y by -12</b> ten times to land.',
+      'Click the flag. Let Star reach you. When the crystals are about one sprite-width away, tap space. Stay on the ground for the next Star.'
+    ],
+    visual:stack('scroll-jump','Player · new space-bar stack','When space is pressed, if y position equals -100, repeat 10 times: change y by 12. Wait 0.25 seconds. Repeat 10 times: change y by -12.'),
+    check:'Can you catch Star, jump over Obstacle and catch Star again in one round? Look for score 2. Save your Part 2 game in Scratch when it works.',
+    fix:'If you land on Obstacle, jump a little later. If you hit it as you take off, jump a little earlier. After landing, Player should be back at y = -100.'
   }
 ];
