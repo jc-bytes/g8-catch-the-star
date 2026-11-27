@@ -5,7 +5,7 @@ const chapters = [
   {label:'Part 1 · Chapter 2', name:'Build the game', icon:'blocks', tint:'lavender', summary:'Connect the blocks for movement, scoring and collisions.'},
   {label:'Part 1 · Chapter 3', name:'Test and save', icon:'flag', tint:'mint', summary:'Run five tests, retest one rule and save your Part 1 game and log.'},
   {label:'Part 2', name:'Part 2 · Make it scroll', icon:'blocks', tint:'lavender', summary:'Open your saved game. Catch the gold star, jump over the crystals and catch the next star.'},
-  {label:'Final step', name:'Presentation', icon:'flag', tint:'mint', summary:'Show your saved exam game and explain one rule in English.'}
+  {label:'Final step', name:'Presentation', icon:'flag', tint:'mint', summary:'Play your finished Part 2 game and explain one rule in English.'}
 ];
 function stack(file, label, description) {
   return '<figure class="stack"><figcaption>'+label+'</figcaption><img src="blocks/'+file+'.svg" alt="'+description+'"></figure>';
@@ -169,15 +169,16 @@ const steps = [
     fix:'If you land on Obstacle, jump a little later. If you hit it as you take off, jump a little earlier. After landing, Player should be back at y = -100.'
   },
   {
-    id:'present', chapter:4, title:'Present your saved game', lead:'For your exam presentation, open your saved Part 1 game (G8_CatchTheStar_Firstname_Lastname.sb3) and your game log. You have 60 seconds to show the game and explain one if block in English.',
+    id:'present', chapter:4, title:'Present your finished game', lead:'You have 60 seconds to play your finished Part 2 game and explain one rule in English.',
     instructions:[
-      '<b>Reset.</b> Click the green flag. Point out the starting positions and the score of 0.',
-      '<b>Show both controls.</b> Tap left, then right. Move right until you touch Star. Pause so the audience can see “Caught!” and score 1.',
-      '<b>Show the other rule.</b> Click the flag for a new round. Move left to Obstacle and release the key. Let the audience see the message and Player’s return.',
-      '<b>Explain one if.</b> Point to it on Player. Finish this sentence in your own words: “This if checks whether ____. When that is true, Player ____.”',
-      'After your demo, answer the question below. Open <b>Game log</b> and choose <b>Download Word log</b> to save your final copy. In Google Classroom, open <b>Catch the Star</b>, attach your named SB3 and DOCX, then choose <b>Turn in</b>.'
+      'In Scratch, open your saved <b>G8_CatchTheStar_Part2_Firstname_Lastname.sb3</b>. Click the <b>green flag</b> and show the score at 0. Tap the left arrow, then the right arrow to return to the middle.',
+      'Stay on the ground for the first star. Point out that Star disappears and the score reaches 1. When the crystals are about one player-width away, tap <b>Space</b>. Land and catch the next star to reach 2.',
+      'Click the flag again. This time let the crystals touch Player. Show the audience the “Try again” message and the end of the round.',
+      'Select <b>Player</b>. Point to one of the two <b>if</b> blocks inside the same <b>forever</b> loop. What does it check? What happens when Player touches that sprite?',
+      'After presenting, answer the game-log question below. Choose <b>Game log → Download Word log</b>. In the <b>Catch the Star</b> assignment in Google Classroom, attach <b>G8_CatchTheStar_Part2_Firstname_Lastname.sb3</b> and <b>G8_ExamLog_Firstname_Lastname.docx</b> with your own name, then choose <b>Turn in</b>.'
     ],
-    check:'Show all five actions and explain one condition within a minute. Check that both named files appear on your Classroom submission.',
+    visual:stack('scroll-hit','Player · the two checks in your finished game','Inside forever, the upper if checks for Star, adds one point, broadcasts Star collected and waits for separation. The lower if checks for Obstacle, says Try again for one second and stops all.'),
+    check:'Could your audience see score 2, see what ends a round, and hear how one if block made something happen?',
     fix:'If you miss class, arrange a time with your teacher to finish and practise before presenting. Use the same saved game and log for your make-up.'
   }
 ];

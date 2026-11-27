@@ -91,14 +91,16 @@ const stepVideos = {
     ]
   },
   "present": {
-    "duration": "0:41",
-    "revision": "2eaea9f5e8",
+    "duration": "0:52",
+    "revision": "d504dd8af3",
     "transcript": [
-      "For the final presentation, open your saved Part 1 exam game. Click the green flag. Show the starting score and both arrow keys.",
-      "Catch Star. Pause so your audience can see the point.",
-      "Start again and show what happens when you hit the crystals.",
-      "Here is one explanation: “This if checks whether Player is touching the crystals. When it is true, Player says Try again and goes back to the middle.”",
-      "For your demo note, name the rule you actually showed. Give one next step, such as retesting the same bump after a reset. Then turn in your game and log."
+      "I opened my finished Part 2 game. The green flag starts a new round with a score of zero.",
+      "I tap left to subtract twenty from Player’s x position. I tap right to add twenty and return to the middle.",
+      "I stay on the ground. When the moving star touches Player, it disappears and I get one point.",
+      "When the crystals are about one player-width away, I press Space to jump over them.",
+      "I land and wait. The star comes back on the right. My second catch brings the score to two.",
+      "I start a fresh round and let the crystals touch Player. Player says “Try again” for one second, then the round ends.",
+      "Here are the two checks inside Player’s forever loop. The upper if adds a point and sends the Star collected message. That tells Star to switch to its blank costume."
     ]
   },
   "part-2": {
