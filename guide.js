@@ -1,10 +1,11 @@
 const starterFile = 'files/catch_the_star_starter.sb3';
 const scratchURL = 'https://scratch.mit.edu/projects/editor/';
 const chapters = [
-  {name:'Set up your project', icon:'folder', tint:'peach', summary:'Open the starter and meet the three sprites.'},
-  {name:'Build the game', icon:'blocks', tint:'lavender', summary:'Connect the blocks for movement, scoring and collisions.'},
-  {name:'Test and present', icon:'flag', tint:'mint', summary:'Test your own game, finish your log and practise your demo.'},
-  {name:'Part 2 · Make it scroll', icon:'blocks', tint:'lavender', summary:'Open your saved game. Catch the gold star, jump over the crystals and catch the next star.'}
+  {label:'Part 1 · Chapter 1', name:'Set up your project', icon:'folder', tint:'peach', summary:'Open the starter and meet the three sprites.'},
+  {label:'Part 1 · Chapter 2', name:'Build the game', icon:'blocks', tint:'lavender', summary:'Connect the blocks for movement, scoring and collisions.'},
+  {label:'Part 1 · Chapter 3', name:'Test and save', icon:'flag', tint:'mint', summary:'Run five tests, retest one rule and save your Part 1 game and log.'},
+  {label:'Part 2', name:'Part 2 · Make it scroll', icon:'blocks', tint:'lavender', summary:'Open your saved game. Catch the gold star, jump over the crystals and catch the next star.'},
+  {label:'Final step', name:'Presentation', icon:'flag', tint:'mint', summary:'Show your saved exam game and explain one rule in English.'}
 ];
 function stack(file, label, description) {
   return '<figure class="stack"><figcaption>'+label+'</figcaption><img src="blocks/'+file+'.svg" alt="'+description+'"></figure>';
@@ -109,18 +110,6 @@ const steps = [
     fix:'If the project downloads with a different name, rename the downloaded file and keep its .sb3 ending. If Scratch is unavailable, keep your block plan on paper and arrange time to finish in the editor.'
   },
   {
-    id:'present', chapter:2, title:'Present your saved game', lead:'On exam day, open your saved Scratch game and your game log. You have 60 seconds to show the game and explain one if block in English.',
-    instructions:[
-      '<b>Reset.</b> Click the green flag. Point out the starting positions and the score of 0.',
-      '<b>Show both controls.</b> Tap left, then right. Move right until you touch Star. Pause so the audience can see “Caught!” and score 1.',
-      '<b>Show the other rule.</b> Click the flag for a new round. Move left to Obstacle and release the key. Let the audience see the message and Player’s return.',
-      '<b>Explain one if.</b> Point to it on Player. Finish this sentence in your own words: “This if checks whether ____. When that is true, Player ____.”',
-      'After your demo, answer the question below. Open <b>Game log</b> and choose <b>Download Word log</b> to save your final copy. In Google Classroom, open <b>Catch the Star</b>, attach your named SB3 and DOCX, then choose <b>Turn in</b>.'
-    ],
-    check:'Show all five actions and explain one condition within a minute. Check that both named files appear on your Classroom submission.',
-    fix:'If you miss class, arrange a time with your teacher to finish and practise before presenting. Use the same saved game and log for your make-up.'
-  },
-  {
     id:'part-2', chapter:3, title:'Make Star move left',
     lead:'Open the Catch the Star game you already built. You will turn it into a side-scroller, starting with Star.',
     instructions:[
@@ -178,5 +167,17 @@ const steps = [
     visual:stack('scroll-jump','Player · new space-bar stack','When space is pressed, if y position equals -100, repeat 10 times: change y by 12. Wait 0.25 seconds. Repeat 10 times: change y by -12.'),
     check:'Can you catch Star, jump over Obstacle and catch Star again in one round? Look for score 2. Save your Part 2 game in Scratch when it works.',
     fix:'If you land on Obstacle, jump a little later. If you hit it as you take off, jump a little earlier. After landing, Player should be back at y = -100.'
+  },
+  {
+    id:'present', chapter:4, title:'Present your saved game', lead:'For your exam presentation, open your saved Part 1 game (G8_CatchTheStar_Firstname_Lastname.sb3) and your game log. You have 60 seconds to show the game and explain one if block in English.',
+    instructions:[
+      '<b>Reset.</b> Click the green flag. Point out the starting positions and the score of 0.',
+      '<b>Show both controls.</b> Tap left, then right. Move right until you touch Star. Pause so the audience can see “Caught!” and score 1.',
+      '<b>Show the other rule.</b> Click the flag for a new round. Move left to Obstacle and release the key. Let the audience see the message and Player’s return.',
+      '<b>Explain one if.</b> Point to it on Player. Finish this sentence in your own words: “This if checks whether ____. When that is true, Player ____.”',
+      'After your demo, answer the question below. Open <b>Game log</b> and choose <b>Download Word log</b> to save your final copy. In Google Classroom, open <b>Catch the Star</b>, attach your named SB3 and DOCX, then choose <b>Turn in</b>.'
+    ],
+    check:'Show all five actions and explain one condition within a minute. Check that both named files appear on your Classroom submission.',
+    fix:'If you miss class, arrange a time with your teacher to finish and practise before presenting. Use the same saved game and log for your make-up.'
   }
 ];

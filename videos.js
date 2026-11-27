@@ -91,10 +91,10 @@ const stepVideos = {
     ]
   },
   "present": {
-    "duration": "0:37",
-    "revision": "c4d060cb86",
+    "duration": "0:41",
+    "revision": "2eaea9f5e8",
     "transcript": [
-      "Start your one-minute demo with the flag. Show the starting score and both arrow keys.",
+      "For the final presentation, open your saved Part 1 exam game. Click the green flag. Show the starting score and both arrow keys.",
       "Catch Star. Pause so your audience can see the point.",
       "Start again and show what happens when you hit the crystals.",
       "Here is one explanation: “This if checks whether Player is touching the crystals. When it is true, Player says Try again and goes back to the middle.”",
