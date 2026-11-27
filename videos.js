@@ -40,29 +40,29 @@ const stepVideos = {
     ]
   },
   "loop": {
-    "duration": "0:27",
-    "revision": "ebdf21daa8",
+    "duration": "0:29",
+    "revision": "3b759ad34d",
     "transcript": [
       "Why put the touching checks inside forever? When the flag starts, Player is between the sprites. A check that runs only once would miss a touch later.",
-      "Put two if blocks inside forever. The second sits below the first, at the same level.",
+      "Put two if blocks inside the same forever, one below the other. In the next two steps you will fill these same blocks.",
       "Forever asks both questions again as Player moves. Touching Star runs the catch rule. Touching Obstacle runs the bump rule."
     ]
   },
   "star": {
-    "duration": "0:20",
-    "revision": "2d9daaa719",
+    "duration": "0:27",
+    "revision": "deb7ad260c",
     "transcript": [
-      "Inside the Star if, add change score by one.",
+      "On Player, find the two if blocks you put inside forever. In the top one, touching Star, add change score by one. Leave the bottom one empty for now.",
       "Add say Caught! for one second, then stop all. The pause lets you read the message. Stopping the scripts keeps one touch from earning more points.",
       "Press the flag and move right. Player says Caught! and the score stays at one."
     ]
   },
   "obstacle": {
-    "duration": "0:34",
-    "revision": "25283813a4",
+    "duration": "0:42",
+    "revision": "091ca1edf7",
     "transcript": [
-      "Use the other if on Player. When Player touches Obstacle, say Try again for one second.",
-      "Snap go to x zero, y minus one hundred below the message.",
+      "On Player, keep the Star rule above. In the lower if already inside forever, touching Obstacle, add say Try again for one second.",
+      "Inside that same lower if, snap go to x zero, y minus 100 below the message. The two if blocks stay together inside forever.",
       "Test the bump rule. In this example Player says Try again, goes back to x zero, y minus 100, and keeps the same score. You can move again.",
       "For your build note, name the rule you finished and your next test. For example, after building the bump rule, test whether a bump leaves the score alone."
     ]
@@ -92,7 +92,7 @@ const stepVideos = {
   },
   "present": {
     "duration": "0:37",
-    "revision": "0657ca714e",
+    "revision": "c4d060cb86",
     "transcript": [
       "Start your one-minute demo with the flag. Show the starting score and both arrow keys.",
       "Catch Star. Pause so your audience can see the point.",
@@ -122,22 +122,22 @@ const stepVideos = {
     ]
   },
   "keep-scoring": {
-    "duration": "0:29",
-    "revision": "e2a952857b",
+    "duration": "0:34",
+    "revision": "553d94b6f6",
     "transcript": [
-      "Find your old Star rule. Take out the Caught! message and stop all. Keep the point.",
-      "Broadcast Star collected to tell Star that Player scored. Wait until they are apart so that a single touch earns just one point.",
+      "Open Player’s existing forever loop. In the top if, touching Star, take out Caught! and stop all. Keep change score by one and the whole lower if.",
+      "In that same top if, add broadcast Star collected. Then wait until Player is no longer touching Star so one touch earns one point.",
       "On Star, make a separate message stack. When Star receives that same message, switch to Collected.",
       "Stand still. Watch the gold star disappear and the score change to one."
     ]
   },
   "scroll-obstacle": {
-    "duration": "0:37",
-    "revision": "6ccf7a0aaf",
+    "duration": "0:44",
+    "revision": "6d981c06c2",
     "transcript": [
       "Start Obstacle at x 220, y minus 100. Wait 0.65 seconds before forever. Star starts moving first, so there is time to catch it before the crystals arrive.",
       "Attach forever. Move left by four. When x is less than minus 220, send the crystals back to x 220.",
-      "On Player, keep Try again for one second. Replace the go to block with stop all.",
+      "Return to Player’s forever loop. In its lower if, touching Obstacle, keep Try again for one second. Replace go to with stop all. The Star rule above stays in place.",
       "Stand still this time. Collect one star, touch the crystals, and watch the round end."
     ]
   },

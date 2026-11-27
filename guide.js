@@ -57,7 +57,7 @@ const steps = [
     instructions:[
       'On <b>Player</b>, snap <b>forever</b> from Control to the bottom of the green-flag stack, under the blue starting-position block.',
       'Drag two <b>if … then</b> blocks from Control inside forever. Put them one below the other, at the same level. The first checks Star. The second checks Obstacle.',
-      'Fit a light blue <b>touching [ ]?</b> block from Sensing into each six-sided hole. Choose <b>Star</b> for the first and <b>Obstacle</b> for the second. Leave space inside each if for its actions.'
+      'Fit a light blue <b>touching [ ]?</b> block from Sensing into each six-sided hole. Choose <b>Star</b> for the first and <b>Obstacle</b> for the second. Leave both if blocks empty. In the next two steps you will fill these same blocks.'
     ],
     visual:'<div class="stacks">'+stack('checks','Player · add below the reset blocks','Forever contains two separate if blocks. The first tests touching Star. The second tests touching Obstacle.')+'</div>',
     check:'Trace the orange outline. Forever wraps around both if blocks. Each if has its own space for actions.',
@@ -66,22 +66,22 @@ const steps = [
   {
     id:'star', chapter:1, title:'Give one point for Star', lead:'A condition is a question with a yes or no answer. When “touching Star?” is true, Player runs the blocks inside that if.',
     instructions:[
-      'Inside the <b>Star</b> if on Player, put <b>change [score] by (1)</b> from Variables.',
+      'Select <b>Player</b>. Find <b>forever</b> in its green-flag stack. Inside the <b>top if (touching Star?)</b>, put <b>change [score] by (1)</b> from Variables.',
       'Below that, add the purple <b>say [Caught!] for (1) seconds</b> block from Looks. Use the timed version so the message stays visible for a second.',
       'Add <b>stop [all]</b> from Control below the message, inside the same if. This ends the running scripts after the catch. Click the flag to start the next round.'
     ],
-    visual:'<div class="stacks">'+stack('star-rule','Player · inside forever','If touching Star, change score by 1, say Caught! for 1 second, then stop all.')+'</div>',
+    visual:'<div class="stacks">'+stack('star-rule','Player · fill the top if inside forever','Forever wraps both checks. The top Star if adds 1, says Caught! for 1 second and stops all. The lower Obstacle if is still empty.')+'</div>',
     check:'Click the flag and tap right until Player touches Star. Score should become 1, “Caught!” should appear for one second, and the score should stay at 1.',
     fix:'If the score keeps climbing, look for stop all below the timed message. If it scores before a touch, check that all three actions are inside the Star if.'
   },
   {
     id:'obstacle', chapter:1, title:'Send Player back after a bump', lead:'Touching Obstacle gives the player another try in the same round. The message comes first so you can see what happened.',
     instructions:[
-      'Inside the <b>Obstacle</b> if on Player, add <b>say [Try again] for (1) seconds</b> from Looks.',
+      'Find the same <b>forever</b> on <b>Player</b>. Below the filled Star rule, find the <b>lower if (touching Obstacle?)</b>. Inside it, add <b>say [Try again] for (1) seconds</b> from Looks.',
       'Snap <b>go to x: (0) y: (-100)</b> from Motion below the message, still inside this if. Leave the score alone and let forever keep running.',
       'Click the flag and move left until Player touches Obstacle. Release the key. After the message, try moving right again.'
     ],
-    visual:'<div class="stacks">'+stack('obstacle-rule','Player · inside forever','If touching Obstacle, say Try again for 1 second, then go to x 0 y minus 100.')+'</div><details><summary>See how both rules fit on Player</summary><div class="stacks">'+stack('player-rules','Player · complete green-flag stack','The reset blocks come first. Inside forever, the Star if and the Obstacle if sit one after the other.')+'</div></details>',
+    visual:'<div class="stacks">'+stack('obstacle-rule','Player · fill the lower if inside forever','The upper Star if still scores once and stops all. Inside the lower Obstacle if, say Try again for 1 second, then go to x 0 y minus 100.')+'</div><details><summary>See the full green-flag stack</summary><div class="stacks">'+stack('player-rules','Player · complete green-flag stack','The reset blocks come first. Inside forever, the Star if and the Obstacle if sit one after the other.')+'</div></details>',
     check:'“Try again” should appear for one second. Player should return to (0, -100), score should stay at 0, and you should be able to move again.',
     fix:'If Player returns to the middle on every key press, move the go to block inside the Obstacle if.'
   },
@@ -147,11 +147,11 @@ const steps = [
     id:'keep-scoring', chapter:3, title:'Make a catch disappear',
     lead:'Player counts the point and sends a message. Star listens for that message and changes into its blank costume.',
     instructions:[
-      'Select <b>Player</b>. Inside <b>if touching Star</b>, keep <b>change score by 1</b>. Remove the <b>Caught!</b> message and its <b>stop all</b> block.',
+      'Select <b>Player</b>. Find the <b>top if (touching Star?)</b> inside its existing forever loop. Keep <b>change score by 1</b>. Remove the <b>Caught!</b> message and its <b>stop all</b> block.',
       'Under the score block, add <b>broadcast</b> from Events. In its menu choose <b>New message</b> and type <b>Star collected</b>. Under broadcast, add <b>wait until</b> with <b>not</b> around <b>touching Star?</b>.',
       'Select <b>Star</b>. Start a separate stack with <b>when I receive Star collected</b> from Events. Under it, add <b>switch costume to Collected</b> from Looks.'
     ],
-    visual:'<div class="stacks">'+stack('scroll-catch','Player · inside forever','If touching Star, change score by 1, broadcast Star collected, then wait until not touching Star.')+stack('scroll-collected','Star · new message stack','When I receive Star collected, switch costume to Collected.')+'</div>',
+    visual:'<div class="stacks">'+stack('scroll-catch','Player · edit the top if inside forever','The top Star if adds 1, broadcasts Star collected and waits for separation. The lower Obstacle if still sends Player to the start.')+stack('scroll-collected','Star · new message stack','When I receive Star collected, switch costume to Collected.')+'</div>',
     check:'Click the flag and stand still. Star disappears when the score reaches 1. Watch the right edge. Star comes back gold and you can catch it again for 2.',
     fix:'If the score changes but Star stays gold, check that both yellow blocks use the same message and that Collected is blank. If Star never comes back, check the costume switch under set x to 220.'
   },
@@ -161,9 +161,9 @@ const steps = [
     instructions:[
       'Select <b>Obstacle</b>. In its green-flag stack, set the starting position to <b>x: 220 y: -100</b>. Under it, add <b>wait 0.65 seconds</b> from Control.',
       'Below the wait, add <b>forever</b>. Inside it, <b>change x by -4</b>. If <b>x position &lt; -220</b>, <b>set x to 220</b>.',
-      'Select <b>Player</b>. In <b>if touching Obstacle</b>, keep <b>say Try again for 1 seconds</b>. Replace the go to block below it with <b>stop all</b>.'
+      'Select <b>Player</b>. Inside the same forever loop, find the <b>lower if (touching Obstacle?)</b>. Keep <b>say Try again for 1 seconds</b>. Replace the go to block below it with <b>stop all</b>.'
     ],
-    visual:'<div class="stacks">'+stack('scroll-hazard','Obstacle · green flag','Go to (220, -100), wait 0.65 seconds, then forever move left by 4. When x is below -220, set x to 220.')+stack('scroll-hit','Player · inside forever','If touching Obstacle, say Try again for 1 second, then stop all.')+'</div>',
+    visual:'<div class="stacks">'+stack('scroll-hazard','Obstacle · green flag','Go to (220, -100), wait 0.65 seconds, then forever move left by 4. When x is below -220, set x to 220.')+stack('scroll-hit','Player · edit the lower if inside forever','The upper Star if still counts each catch. The lower Obstacle if says Try again for 1 second and stops all.')+'</div>',
     check:'Click the flag and stand still. Star moves first and disappears when you score. When the crystals reach Player, you see “Try again” for one second and the round ends.',
     fix:'If the crystals creep left in tiny steps, move the wait above forever. Obstacle waits once at the start of each round.'
   },
