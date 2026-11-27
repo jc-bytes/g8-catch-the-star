@@ -25,17 +25,18 @@ function walkthrough(step) {
   const clip = typeof stepVideos !== 'undefined' && stepVideos[step.id];
   if (!clip) return '';
   const path = 'videos/' + step.id;
-  return `<details class="walkthrough">
-    <summary>Watch this step <span> · ${clip.duration}</span></summary>
+  const revision = clip.revision ? '?v=' + clip.revision : '';
+  return `<figure class="walkthrough">
+    <figcaption>Watch this step <span> · ${clip.duration}</span></figcaption>
     <video controls playsinline preload="none" width="1120" height="630"
-      poster="${path}.jpg" aria-label="${step.title} video">
-      <source src="${path}.mp4" type="video/mp4">
+      poster="${path}.jpg${revision}" aria-label="${step.title} video">
+      <source src="${path}.mp4${revision}" type="video/mp4">
     </video>
-    <a class="clip-file" href="${path}.mp4" download>Download video</a>
+    <a class="clip-file" href="${path}.mp4${revision}" download>Download video</a>
     <details class="clip-transcript"><summary>Read the transcript</summary>
       ${clip.transcript.map(line => '<p>' + line + '</p>').join('')}
     </details>
-  </details>`;
+  </figure>`;
 }
 function lesson(step) {
   const i=steps.indexOf(step), next=steps[i+1], prev=steps[i-1];
@@ -56,11 +57,6 @@ function route(moveFocus=false) {
   if(id==='files') {const files=document.querySelector('#files');files.focus({preventScroll:true});files.scrollIntoView();}
   else {if(moveFocus) main.focus({preventScroll:true});window.scrollTo(0,0);}
 }
-main.addEventListener('toggle', event => {
-  if (event.target.matches('details.walkthrough') && !event.target.open) {
-    event.target.querySelector('video').pause();
-  }
-}, true);
 window.addEventListener('hashchange',()=>route(true));
 document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();main.focus();main.scrollIntoView();});
 route();

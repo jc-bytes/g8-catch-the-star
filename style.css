@@ -162,7 +162,8 @@ dialog{max-width:min(520px,calc(100vw - 24px));max-height:94dvh;border:2px solid
 #demo {width: min(520px, calc(100vw - 24px))}
 #speech {bottom: auto; transform: translate(-50%, -100%)}
 
-article details.walkthrough {margin: 16px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px}
-.walkthrough > summary span {color: var(--muted); font-weight: normal}
+.walkthrough {margin: 16px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px}
+.walkthrough figcaption {font-weight: 700}
+.walkthrough figcaption span {color: var(--muted); font-weight: normal}
 .walkthrough video {display: block; width: 100%; height: auto; margin: 12px 0 6px; border-radius: 5px; background: #211a30}
 .clip-file, .clip-transcript {font-size: 14px}
