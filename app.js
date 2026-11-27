@@ -21,16 +21,33 @@ function cover() {
 function menu(step) {
   return chapters.map((c,i)=>'<div class="menu-group"><div>'+c.name+'</div>'+chapterSteps(i).map(s=>'<a href="#'+s.id+'" '+(s.id===step.id?'aria-current="step"':'')+'>'+s.title+'</a>').join('')+'</div>').join('');
 }
+function walkthrough(step) {
+  const clip = typeof stepVideos !== 'undefined' && stepVideos[step.id];
+  if (!clip) return '';
+  const path = 'videos/' + step.id;
+  return `<details class="walkthrough">
+    <summary>Watch this step <span> · ${clip.duration}</span></summary>
+    <video controls playsinline preload="none" width="1120" height="630"
+      poster="${path}.jpg" aria-label="${step.title} video">
+      <source src="${path}.mp4" type="video/mp4">
+    </video>
+    <a class="clip-file" href="${path}.mp4" download>Download video</a>
+    <details class="clip-transcript"><summary>Read the transcript</summary>
+      ${clip.transcript.map(line => '<p>' + line + '</p>').join('')}
+    </details>
+  </details>`;
+}
 function lesson(step) {
   const i=steps.indexOf(step), next=steps[i+1], prev=steps[i-1];
   const nav=menu(step);
-  return '<div class="wrap lesson-shell"><aside><a class="back-guide" href="#home">← Game guide</a><nav aria-label="Guide steps">'+nav+'</nav></aside><article><details class="mobile-menu"><summary>Guide steps</summary><nav aria-label="All steps">'+nav+'</nav></details><div class="lesson-label"><span class="pixel-dot"></span>'+chapters[step.chapter].name+' <span> / </span> Step '+(i+1)+' of '+steps.length+'</div><h1>'+step.title+'</h1><p class="lead">'+step.lead+'</p><ol class="actions">'+step.instructions.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+(step.visual||'')+'<section class="checkpoint"><h2>Check your work</h2><p>'+step.check+'</p></section><section class="step-questions" hidden><h2>Your answers</h2><div id="step-fields"></div><p id="step-save-status" role="status"></p></section><details class="trouble"><summary>Need a hand?</summary><p>'+step.fix+'</p></details><div class="lesson-nav"><a class="back-guide" href="#'+(prev?.id||'home')+'">← '+(prev?'Previous':'Game guide')+'</a><a class="primary" href="#'+(next?.id||'home')+'">'+(next?.id==='part-2'?'Start Part 2':next?'Next step':'Back to guide')+' <span>→</span></a></div></article></div>';
+  return '<div class="wrap lesson-shell"><aside><a class="back-guide" href="#home">← Game guide</a><nav aria-label="Guide steps">'+nav+'</nav></aside><article><details class="mobile-menu"><summary>Guide steps</summary><nav aria-label="All steps">'+nav+'</nav></details><div class="lesson-label"><span class="pixel-dot"></span>'+chapters[step.chapter].name+' <span> / </span> Step '+(i+1)+' of '+steps.length+'</div><h1>'+step.title+'</h1><p class="lead">'+step.lead+'</p>'+walkthrough(step)+'<ol class="actions">'+step.instructions.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+(step.visual||'')+'<section class="checkpoint"><h2>Check your work</h2><p>'+step.check+'</p></section><section class="step-questions" hidden><h2>Your answers</h2><div id="step-fields"></div><p id="step-save-status" role="status"></p></section><details class="trouble"><summary>Need a hand?</summary><p>'+step.fix+'</p></details><div class="lesson-nav"><a class="back-guide" href="#'+(prev?.id||'home')+'">← '+(prev?'Previous':'Game guide')+'</a><a class="primary" href="#'+(next?.id||'home')+'">'+(next?.id==='part-2'?'Start Part 2':next?'Next step':'Back to guide')+' <span>→</span></a></div></article></div>';
 }
 function route(moveFocus=false) {
   const id=location.hash.slice(1);
   if(id==='main') {main.focus();return;}
   const step=steps.find(s=>s.id===id);
   if(step) {try {localStorage.setItem(storageKey,step.id);} catch {}}
+  main.querySelector('video')?.pause();
   main.innerHTML=step?lesson(step):cover();
   if (step) gameLog.showStep(step.id);
   document.title=(step?step.title+' · ':'')+'Catch the Star · Grade 8 Scratch workshop';
@@ -39,6 +56,11 @@ function route(moveFocus=false) {
   if(id==='files') {const files=document.querySelector('#files');files.focus({preventScroll:true});files.scrollIntoView();}
   else {if(moveFocus) main.focus({preventScroll:true});window.scrollTo(0,0);}
 }
+main.addEventListener('toggle', event => {
+  if (event.target.matches('details.walkthrough') && !event.target.open) {
+    event.target.querySelector('video').pause();
+  }
+}, true);
 window.addEventListener('hashchange',()=>route(true));
 document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();main.focus();main.scrollIntoView();});
 route();

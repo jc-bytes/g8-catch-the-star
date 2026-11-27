@@ -1,0 +1,5 @@
+Catch the Star • Grade 8 Scratch workshop
+
+The clips use footage of the Scratch editor (scratch.mit.edu), this workshop’s game and guide, and block diagrams rendered with scratchblocks. The scratchblocks license is in ../blocks/LICENSE.txt.
+
+English narration uses the af_heart voice from Kokoro-82M and was generated locally at speed 0.92. Model and software credits are at https://huggingface.co/hexgrad/Kokoro-82M and https://github.com/hexgrad/kokoro. See KOKORO-LICENSE.txt.
